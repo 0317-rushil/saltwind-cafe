@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Saltwind — Coastal Café, Goa</title>
+<meta name="description" content="Saltwind is a slow-morning coastal café in Goa — single-origin coffee, fresh bakes, and a sea-breeze courtyard." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --sand:#f6efe6;
+    --cream:#fbf7f1;
+    --ink:#2b2420;
+    --muted:#7a6f66;
+    --terracotta:#c6694a;
+    --terracotta-dark:#a9523a;
+    --teal:#2f6e6a;
+    --line:#e7ddd0;
+    --shadow:0 14px 40px rgba(43,36,32,.10);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"DM Sans",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.1}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,92%);margin-inline:auto}
+  .eyebrow{
+    font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--terracotta);font-weight:600;
+  }
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,247,241,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .brand{font-family:"Fraunces",serif;font-size:1.35rem;font-weight:600;letter-spacing:.02em}
+  .brand span{color:var(--terracotta)}
+  .nav ul{display:flex;gap:30px;list-style:none;font-size:.95rem;font-weight:500}
+  .nav ul a{color:var(--muted);transition:color .2s}
+  .nav ul a:hover{color:var(--ink)}
+  .btn{
+    display:inline-block;background:var(--terracotta);color:#fff;
+    padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem;
+    transition:background .2s,transform .2s;border:none;cursor:pointer;
+  }
+  .btn:hover{background:var(--terracotta-dark);transform:translateY(-1px)}
+  .nav .btn{padding:10px 20px}
+  @media(max-width:720px){.nav ul{display:none}}
+
+  /* HERO */
+  .hero{padding:76px 0 64px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);letter-spacing:-.01em;margin:18px 0 20px}
+  .hero p.lead{font-size:1.15rem;color:var(--muted);max-width:46ch;margin-bottom:30px}
+  .hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .ghost{color:var(--ink);font-weight:600;border-bottom:2px solid var(--terracotta);padding-bottom:2px}
+  .hero-art{
+    position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .hero-art img{width:100%;height:100%;object-fit:cover}
+  .hero-badge{
+    position:absolute;left:18px;bottom:18px;background:var(--cream);
+    padding:14px 18px;border-radius:14px;box-shadow:var(--shadow);
+    font-size:.9rem;font-weight:600;
+  }
+  .hero-badge small{display:block;color:var(--muted);font-weight:400;font-size:.8rem}
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .hero-art{aspect-ratio:16/11;order:-1}
+  }
+
+  /* STRIP */
+  .strip{background:var(--sand);border-block:1px solid var(--line)}
+  .strip .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:26px 0}
+  .strip div{display:flex;align-items:center;gap:12px;font-weight:500;color:var(--ink)}
+  .strip .dot{width:9px;height:9px;border-radius:50%;background:var(--teal)}
+
+  /* SECTION */
+  section.pad{padding:84px 0}
+  .section-head{max-width:54ch}
+  .section-head h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:12px 0 14px}
+  .section-head p{color:var(--muted);font-size:1.05rem}
+
+  /* FEATURES */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+  .feat{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 6px 20px rgba(43,36,32,.05)}
+  .feat .ic{width:46px;height:46px;border-radius:12px;background:var(--sand);display:grid;place-items:center;margin-bottom:16px}
+  .feat .ic svg{width:24px;height:24px;stroke:var(--terracotta);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .feat h3{font-size:1.2rem;font-weight:600;margin-bottom:6px}
+  .feat p{color:var(--muted);font-size:.95rem}
+  @media(max-width:820px){.feat-grid{grid-template-columns:1fr;gap:16px}}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:10px}
+  .about-art{aspect-ratio:1/1;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .about-art img{width:100%;height:100%;object-fit:cover}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:28px}}
+
+  /* MENU */
+  .menu{background:var(--sand)}
+  .menu-cats{display:grid;grid-template-columns:1fr 1fr;gap:18px 56px;margin-top:34px}
+  .menu-cat h3.cat{font-family:"Fraunces",serif;font-size:1.5rem;font-weight:600;color:var(--teal);
+    padding-bottom:10px;border-bottom:2px solid var(--line);margin-bottom:6px}
+  .menu-item{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .menu-item h4{font-size:1.08rem;font-weight:600;display:flex;align-items:center;gap:8px}
+  .menu-item p{color:var(--muted);font-size:.9rem;margin-top:2px}
+  .price{font-family:"Fraunces",serif;font-weight:600;color:var(--terracotta);white-space:nowrap;font-size:1.08rem}
+  .tag{font-size:.6rem;letter-spacing:.06em;font-weight:700;padding:2px 7px;border-radius:999px;vertical-align:middle}
+  .tag.v{background:#e4f0e4;color:#2f6e2f}
+  .tag.ve{background:#e0efe9;color:#1f6b57}
+  .tag.gf{background:#f3e8dc;color:#a9683a}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:.85rem;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  @media(max-width:760px){.menu-cats{grid-template-columns:1fr;gap:8px}}
+
+  /* GALLERY */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+  .tile{aspect-ratio:1/1;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  .tile img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+  .tile:hover img{transform:scale(1.06)}
+  .tile.wide{grid-column:span 2;aspect-ratio:auto}
+  @media(max-width:760px){.gallery{grid-template-columns:repeat(2,1fr)}.tile.wide{grid-column:span 2}}
+
+  /* VISIT */
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:10px}
+  .hours-list{list-style:none;margin-top:8px}
+  .hours-list li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:1rem}
+  .hours-list b{font-weight:600}
+  .visit-card{background:var(--sand);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .visit-card h3{font-size:1.3rem;margin-bottom:6px}
+  .visit-card p{color:var(--muted);margin-bottom:18px}
+  .map{
+    margin-top:18px;aspect-ratio:16/9;border-radius:14px;
+    background:
+      repeating-linear-gradient(0deg,#e7ddd0 0 1px,transparent 1px 44px),
+      repeating-linear-gradient(90deg,#e7ddd0 0 1px,transparent 1px 44px),
+      linear-gradient(160deg,#eef3f0,#dfe9e4);
+    position:relative;border:1px solid var(--line);
+  }
+  .map::after{content:"📍 Ashvem Beach Rd, Goa";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    background:var(--cream);padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:600;box-shadow:var(--shadow)}
+  @media(max-width:760px){.visit-grid{grid-template-columns:1fr;gap:30px}}
+
+  /* CTA BANNER */
+  .banner{
+    margin:0 auto;position:relative;overflow:hidden;
+    color:#fff;border-radius:26px;padding:60px 40px;text-align:center;box-shadow:var(--shadow)
+  }
+  .banner .bg{position:absolute;inset:0;z-index:0}
+  .banner .bg img{width:100%;height:100%;object-fit:cover}
+  .banner .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(169,82,58,.86),rgba(47,110,106,.86))}
+  .banner .inner{position:relative;z-index:1}
+  .banner h2{font-size:clamp(1.8rem,4vw,2.6rem);color:#fff}
+  .banner p{opacity:.95;margin:12px auto 26px;max-width:46ch}
+  .banner .btn{background:#fff;color:var(--terracotta-dark)}
+  .banner .btn:hover{background:#f3e9df}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:#d8cdc2;padding:54px 0 30px;margin-top:84px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+  footer .brand{color:#fff}
+  footer h4{color:#fff;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+  footer a,footer p{color:#bdb1a6;font-size:.95rem;display:block;margin-bottom:8px}
+  footer a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid #443a33;margin-top:36px;padding-top:20px;font-size:.85rem;color:#9b8f84;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media(max-width:760px){.foot-grid{grid-template-columns:1fr;gap:26px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">Salt<span>wind</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a href="#visit" class="btn">Find us</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Coastal café · Ashvem, Goa</span>
+        <h1>Slow mornings, by the sea.</h1>
+        <p class="lead">Single-origin coffee, fresh bakes out of the oven at 7am, and a shaded courtyard where the only rush is the tide. This is your new favourite table.</p>
+        <div class="hero-cta">
+          <a href="#menu" class="btn">See the menu</a>
+          <a href="#visit" class="ghost">Opening hours →</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="images/hero.jpg" alt="Sunlit café interior with warm wooden tables" />
+        <div class="hero-badge">Open today · 7:00 AM<small>Fresh bakes from 7:30</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <div class="wrap">
+      <div><span class="dot"></span> Single-origin coffee</div>
+      <div><span class="dot"></span> Baked fresh daily</div>
+      <div><span class="dot"></span> Veg &amp; vegan friendly</div>
+      <div><span class="dot"></span> Sea-breeze courtyard</div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="pad wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why Saltwind</span>
+      <h2>Small-batch everything, made with care</h2>
+      <p>No shortcuts, no powders, no rush. Just honest coffee and food, the way a café should be.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M16 9h2a2 2 0 0 1 0 4h-2"/><path d="M7 2v2M10 2v2M13 2v2"/></svg></div>
+        <h3>Freshly roasted</h3>
+        <p>Beans roasted in small batches and ground to order, so every cup tastes like the first.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11h18"/><path d="M5 11V7a7 7 0 0 1 14 0v4"/><path d="M6 11v6a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-6"/></svg></div>
+        <h3>Baked in-house</h3>
+        <p>Croissants, cakes and sourdough made from scratch in our kitchen every single morning.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M16 2l4 4-4 4"/></svg></div>
+        <h3>Locally sourced</h3>
+        <p>Produce, dairy and eggs from Goan farms and neighbours we actually know by name.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2 5 4-12 2 7h6"/></svg></div>
+        <h3>All-day brunch</h3>
+        <p>No cut-off at noon. Pancakes, eggs and bowls served from open till the kitchen closes.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.3-9.3-9.2C1.2 8.5 2.8 5 6.2 5c2 0 3.3 1.2 4 2.3C10.9 6.2 12.2 5 14.2 5c3.4 0 5 3.5 3.5 6.8C19 16.7 12 21 12 21Z"/></svg></div>
+        <h3>Vegan &amp; GF options</h3>
+        <p>Plenty on the menu marked vegan and gluten-free — just ask and we'll point the way.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5"/><path d="M3 12h18v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-4Z"/><path d="M8 19v2M16 19v2"/></svg></div>
+        <h3>Free Wi-Fi &amp; sockets</h3>
+        <p>A quiet corner, strong coffee and a plug point — stay as long as the work needs you to.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="pad wrap" id="about" style="padding-top:0">
+    <div class="about-grid">
+      <div class="about-art"><img src="images/about.jpg" alt="Barista pouring latte art at the counter" /></div>
+      <div class="section-head">
+        <span class="eyebrow">Our story</span>
+        <h2>A little kitchen with a big window to the sea.</h2>
+        <p>Saltwind started with one espresso machine, a borrowed oven, and the idea that a café should feel like a friend's porch. We roast in small batches, bake everything in-house, and leave the windows open so the breeze does the rest.</p>
+        <p style="margin-top:14px">Whether you're here for a quiet flat white and a book, or a long lazy brunch with friends, there's always a table with your name on it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="pad menu" id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">On the counter</span>
+        <h2>The menu</h2>
+        <p>A taste of what's on offer daily. Ask our team about today's specials and fresh bakes.</p>
+      </div>
+
+      <div class="menu-cats">
+        <!-- Coffee -->
+        <div class="menu-cat">
+          <h3 class="cat">Coffee &amp; Espresso</h3>
+          <div class="menu-item"><div><h4>Espresso</h4><p>Single or double, house blend</p></div><span class="price">₹120</span></div>
+          <div class="menu-item"><div><h4>Flat White</h4><p>Double shot, velvety micro-foam</p></div><span class="price">₹180</span></div>
+          <div class="menu-item"><div><h4>Cappuccino</h4><p>Classic, dusted with cocoa</p></div><span class="price">₹170</span></div>
+          <div class="menu-item"><div><h4>Cortado</h4><p>Equal parts espresso &amp; milk</p></div><span class="price">₹160</span></div>
+          <div class="menu-item"><div><h4>Cold Brew</h4><p>Steeped 18 hours, over ice</p></div><span class="price">₹220</span></div>
+          <div class="menu-item"><div><h4>Iced Latte</h4><p>Add vanilla or hazelnut +₹30</p></div><span class="price">₹210</span></div>
+        </div>
+
+        <!-- Not coffee -->
+        <div class="menu-cat">
+          <h3 class="cat">Not Coffee</h3>
+          <div class="menu-item"><div><h4>Masala Chai</h4><p>Slow-simmered, house blend</p></div><span class="price">₹120</span></div>
+          <div class="menu-item"><div><h4>Matcha Latte <span class="tag ve">VE</span></h4><p>Ceremonial grade, oat milk</p></div><span class="price">₹240</span></div>
+          <div class="menu-item"><div><h4>Hot Chocolate</h4><p>70% dark, real ganache</p></div><span class="price">₹200</span></div>
+          <div class="menu-item"><div><h4>Fresh Lime Soda</h4><p>Sweet, salted or mixed</p></div><span class="price">₹140</span></div>
+          <div class="menu-item"><div><h4>Cold-Pressed Juice <span class="tag ve">VE</span></h4><p>Orange, watermelon or pineapple</p></div><span class="price">₹180</span></div>
+          <div class="menu-item"><div><h4>Kombucha on Tap</h4><p>Ask for today's brew</p></div><span class="price">₹220</span></div>
+        </div>
+
+        <!-- Breakfast -->
+        <div class="menu-cat">
+          <h3 class="cat">Breakfast &amp; Brunch</h3>
+          <div class="menu-item"><div><h4>Blueberry Pancakes <span class="tag v">V</span></h4><p>Stack of three, maple &amp; cream</p></div><span class="price">₹320</span></div>
+          <div class="menu-item"><div><h4>Avocado Toast <span class="tag v">V</span></h4><p>Sourdough, chilli, poached egg</p></div><span class="price">₹340</span></div>
+          <div class="menu-item"><div><h4>Açaí Bowl <span class="tag ve">VE</span></h4><p>Granola, banana, honey</p></div><span class="price">₹380</span></div>
+          <div class="menu-item"><div><h4>Big Goan Breakfast</h4><p>Eggs, sausage, beans, toast</p></div><span class="price">₹420</span></div>
+          <div class="menu-item"><div><h4>Shakshuka <span class="tag v">V</span></h4><p>Baked eggs, spiced tomato, bread</p></div><span class="price">₹360</span></div>
+          <div class="menu-item"><div><h4>Granola &amp; Yoghurt <span class="tag v">V</span> <span class="tag gf">GF</span></h4><p>House granola, seasonal fruit</p></div><span class="price">₹290</span></div>
+        </div>
+
+        <!-- Bakery -->
+        <div class="menu-cat">
+          <h3 class="cat">From the Bakery</h3>
+          <div class="menu-item"><div><h4>Butter Croissant <span class="tag v">V</span></h4><p>Baked fresh every morning</p></div><span class="price">₹160</span></div>
+          <div class="menu-item"><div><h4>Pain au Chocolat <span class="tag v">V</span></h4><p>Dark chocolate, flaky layers</p></div><span class="price">₹180</span></div>
+          <div class="menu-item"><div><h4>Lemon &amp; Olive Oil Cake <span class="tag v">V</span></h4><p>Our bestseller slice</p></div><span class="price">₹190</span></div>
+          <div class="menu-item"><div><h4>Banana Bread <span class="tag v">V</span></h4><p>Walnuts, warm with butter</p></div><span class="price">₹170</span></div>
+          <div class="menu-item"><div><h4>Flourless Brownie <span class="tag v">V</span> <span class="tag gf">GF</span></h4><p>Fudgy, sea-salt top</p></div><span class="price">₹200</span></div>
+          <div class="menu-item"><div><h4>Cinnamon Roll <span class="tag v">V</span></h4><p>Cream-cheese glaze</p></div><span class="price">₹210</span></div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><span class="tag v">V</span> Vegetarian</span>
+        <span><span class="tag ve">VE</span> Vegan</span>
+        <span><span class="tag gf">GF</span> Gluten-free</span>
+        <span>Prices inclusive of taxes · Ask about daily specials</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="pad wrap" id="gallery">
+    <div class="section-head">
+      <span class="eyebrow">The vibe</span>
+      <h2>Come see for yourself</h2>
+      <p>A corner of Goa that slows the clock down a notch.</p>
+    </div>
+    <div class="gallery">
+      <div class="tile"><img src="images/interior1.jpg" alt="Cosy café seating" /></div>
+      <div class="tile"><img src="images/coffee1.jpg" alt="Latte with latte art" /></div>
+      <div class="tile"><img src="images/pastry1.jpg" alt="Fresh pastries on display" /></div>
+      <div class="tile"><img src="images/food1.jpg" alt="Brunch plate" /></div>
+      <div class="tile"><img src="images/coffee2.jpg" alt="Pour-over coffee" /></div>
+      <div class="tile"><img src="images/interior2.jpg" alt="Café counter" /></div>
+      <div class="tile"><img src="images/croissant.jpg" alt="Buttery croissants" /></div>
+      <div class="tile"><img src="images/food2.jpg" alt="Healthy bowl" /></div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="pad menu" id="visit">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Visit us</span>
+        <h2>Opening hours &amp; location</h2>
+      </div>
+      <div class="visit-grid">
+        <div>
+          <ul class="hours-list">
+            <li><b>Monday – Friday</b><span>7:00 AM – 9:00 PM</span></li>
+            <li><b>Saturday</b><span>7:00 AM – 11:00 PM</span></li>
+            <li><b>Sunday</b><span>7:30 AM – 10:00 PM</span></li>
+            <li><b>Kitchen closes</b><span>30 min before</span></li>
+          </ul>
+        </div>
+        <div class="visit-card">
+          <h3>Find the café</h3>
+          <p>Ashvem Beach Road, Mandrem, North Goa — two minutes from the sand.</p>
+          <a href="#" class="btn">Get directions</a>
+          <div class="map"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="pad wrap">
+    <div class="banner">
+      <div class="bg"><img src="images/interior3.jpg" alt="Warm café atmosphere" /></div>
+      <div class="inner">
+        <h2>Planning something special?</h2>
+        <p>Birthdays, small gatherings, or a quiet corner for your team — we'd love to host you. Reach out and we'll sort the rest.</p>
+        <a href="#" class="btn">Book a table</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">Salt<span style="color:var(--terracotta)">wind</span></div>
+        <p style="margin-top:12px;max-width:34ch">A slow-morning coastal café in North Goa. Good coffee, fresh bakes, sea breeze.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p>Ashvem Beach Road</p>
+        <p>Mandrem, North Goa 403527</p>
+        <a href="#">Get directions</a>
+      </div>
+      <div>
+        <h4>Say hello</h4>
+        <a href="#">hello@saltwind.cafe</a>
+        <a href="#">+91 00000 00000</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Saltwind Café. All rights reserved.</span>
+      <span>Sample site for demonstration.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
