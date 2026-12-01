@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Menu — Saltwind Café</title>
+<meta name="description" content="The Saltwind café menu — coffee, brunch, bakery and more." />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cafe.css">
+</head>
+<body data-maps="Ashvem Beach Road Mandrem Goa">
+<header><div class="wrap nav">
+  <a class="brand" href="index.html">Salt<span>wind</span></a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html" class="active">Menu</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="visit.html">Visit</a></li>
+  </ul>
+  <a href="#" data-book class="btn">Book a table</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></header>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close" id="closeMenu" aria-label="Close">×</button>
+  <a href="index.html">Home</a><a href="menu.html">Menu</a><a href="about.html">About</a><a href="visit.html">Visit</a>
+</div>
+
+<main>
+  <section class="page-hero"><div class="bg"><img src="images/coffee2.jpg" alt=""></div>
+    <div class="wrap in"><span class="eyebrow">What's brewing</span><h1>The Menu</h1><p>A taste of what's on offer daily. Ask our team about today's specials and fresh bakes.</p>
+      <div class="crumbs"><a href="index.html">Home</a> · Menu</div>
+    </div>
+  </section>
+
+  <section class="pad wrap">
+    <div class="menu-cats">
+      <div class="menu-cat"><h3 class="cat">Coffee &amp; Espresso</h3>
+        <div class="menu-item"><div><h4>Espresso</h4><p>Single or double, house blend</p></div><span class="price">₹120</span></div>
+        <div class="menu-item"><div><h4>Flat White</h4><p>Double shot, velvety micro-foam</p></div><span class="price">₹180</span></div>
+        <div class="menu-item"><div><h4>Cappuccino</h4><p>Classic, dusted with cocoa</p></div><span class="price">₹170</span></div>
+        <div class="menu-item"><div><h4>Cortado</h4><p>Equal parts espresso &amp; milk</p></div><span class="price">₹160</span></div>
+        <div class="menu-item"><div><h4>Cold Brew</h4><p>Steeped 18 hours, over ice</p></div><span class="price">₹220</span></div>
+        <div class="menu-item"><div><h4>Iced Latte</h4><p>Add vanilla or hazelnut +₹30</p></div><span class="price">₹210</span></div>
+      </div>
+      <div class="menu-cat"><h3 class="cat">Not Coffee</h3>
+        <div class="menu-item"><div><h4>Masala Chai</h4><p>Slow-simmered, house blend</p></div><span class="price">₹120</span></div>
+        <div class="menu-item"><div><h4>Matcha Latte <span class="tag ve">VE</span></h4><p>Ceremonial grade, oat milk</p></div><span class="price">₹240</span></div>
+        <div class="menu-item"><div><h4>Hot Chocolate</h4><p>70% dark, real ganache</p></div><span class="price">₹200</span></div>
+        <div class="menu-item"><div><h4>Fresh Lime Soda</h4><p>Sweet, salted or mixed</p></div><span class="price">₹140</span></div>
+        <div class="menu-item"><div><h4>Cold-Pressed Juice <span class="tag ve">VE</span></h4><p>Orange, watermelon or pineapple</p></div><span class="price">₹180</span></div>
+        <div class="menu-item"><div><h4>Kombucha on Tap</h4><p>Ask for today's brew</p></div><span class="price">₹220</span></div>
+      </div>
+      <div class="menu-cat"><h3 class="cat">Breakfast &amp; Brunch</h3>
+        <div class="menu-item"><div><h4>Blueberry Pancakes <span class="tag v">V</span></h4><p>Stack of three, maple &amp; cream</p></div><span class="price">₹320</span></div>
+        <div class="menu-item"><div><h4>Avocado Toast <span class="tag v">V</span></h4><p>Sourdough, chilli, poached egg</p></div><span class="price">₹340</span></div>
+        <div class="menu-item"><div><h4>Açaí Bowl <span class="tag ve">VE</span></h4><p>Granola, banana, honey</p></div><span class="price">₹380</span></div>
+        <div class="menu-item"><div><h4>Big Goan Breakfast</h4><p>Eggs, sausage, beans, toast</p></div><span class="price">₹420</span></div>
+        <div class="menu-item"><div><h4>Shakshuka <span class="tag v">V</span></h4><p>Baked eggs, spiced tomato, bread</p></div><span class="price">₹360</span></div>
+        <div class="menu-item"><div><h4>Granola &amp; Yoghurt <span class="tag v">V</span> <span class="tag gf">GF</span></h4><p>House granola, seasonal fruit</p></div><span class="price">₹290</span></div>
+      </div>
+      <div class="menu-cat"><h3 class="cat">From the Bakery</h3>
+        <div class="menu-item"><div><h4>Butter Croissant <span class="tag v">V</span></h4><p>Baked fresh every morning</p></div><span class="price">₹160</span></div>
+        <div class="menu-item"><div><h4>Pain au Chocolat <span class="tag v">V</span></h4><p>Dark chocolate, flaky layers</p></div><span class="price">₹180</span></div>
+        <div class="menu-item"><div><h4>Lemon &amp; Olive Oil Cake <span class="tag v">V</span></h4><p>Our bestseller slice</p></div><span class="price">₹190</span></div>
+        <div class="menu-item"><div><h4>Banana Bread <span class="tag v">V</span></h4><p>Walnuts, warm with butter</p></div><span class="price">₹170</span></div>
+        <div class="menu-item"><div><h4>Flourless Brownie <span class="tag v">V</span> <span class="tag gf">GF</span></h4><p>Fudgy, sea-salt top</p></div><span class="price">₹200</span></div>
+        <div class="menu-item"><div><h4>Cinnamon Roll <span class="tag v">V</span></h4><p>Cream-cheese glaze</p></div><span class="price">₹210</span></div>
+      </div>
+    </div>
+    <div class="legend"><span><span class="tag v">V</span> Vegetarian</span><span><span class="tag ve">VE</span> Vegan</span><span><span class="tag gf">GF</span> Gluten-free</span><span>Prices inclusive of taxes · Ask about daily specials</span></div>
+  </section>
+
+  <section class="pad wrap" style="padding-top:0">
+    <div class="banner"><div class="bg"><img src="images/pastry1.jpg" alt=""></div>
+      <div class="inner"><h2>Hungry already?</h2><p>Grab a table by the courtyard or order ahead — we'll have it ready when you arrive.</p><a href="#" data-book class="btn">Reserve a table</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><a class="brand" href="index.html" style="font-size:1.4rem">Salt<span>wind</span></a><p style="margin-top:12px;max-width:32ch">A slow-morning coastal café in North Goa. Good coffee, fresh bakes, sea breeze.</p></div>
+    <div><h4>Explore</h4><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="about.html">About</a><a href="visit.html">Visit</a></div>
+    <div><h4>Visit</h4><p>Ashvem Beach Road</p><p>Mandrem, North Goa 403527</p><a href="#">Get directions</a></div>
+    <div><h4>Say hello</h4><a href="#">hello@saltwind.cafe</a><a href="#">+91 00000 00000</a><a href="#">Instagram</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Saltwind Café. All rights reserved.</span><span>Sample site for demonstration.</span></div>
+</div></footer>
+
+<script src="enhance.js?v=4"></script>
+</body>
+</html>

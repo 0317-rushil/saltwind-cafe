@@ -1,0 +1,23 @@
+/* Shared enhancement styles: scroll-reveal, booking modal, back-to-top, progress */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1 !important;transform:none !important}}
+
+.xb-bg{position:fixed;inset:0;background:rgba(10,10,12,.62);backdrop-filter:blur(4px);z-index:9000;display:none;align-items:center;justify-content:center;padding:24px;font-family:inherit}
+.xb-bg.open{display:flex}
+.xb{background:#fff;color:#1a1a1a;border-radius:18px;max-width:430px;width:100%;padding:32px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:xbpop .3s ease}
+@keyframes xbpop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.xb h3{font-size:1.5rem;margin:0 0 6px;font-weight:700}
+.xb p{color:#6b6b6b;margin:0 0 4px;font-size:.95rem;line-height:1.5}
+.xb label{display:block;font-size:.8rem;font-weight:600;margin:12px 0 5px;color:#1a1a1a}
+.xb input,.xb textarea{width:100%;padding:11px 13px;border:1px solid #ddd;border-radius:10px;font:inherit;font-size:.95rem;background:#fafafa;color:#1a1a1a}
+.xb input:focus,.xb textarea:focus{outline:none;border-color:#999}
+.xb textarea{min-height:66px;resize:vertical}
+.xb .xbtn{display:block;width:100%;margin-top:16px;padding:13px;border:none;border-radius:999px;background:#1a1a1a;color:#fff;font-weight:600;font-size:.95rem;cursor:pointer;font-family:inherit;transition:opacity .2s}
+.xb .xbtn:hover{opacity:.85}
+.xb .xclose{position:absolute;top:10px;right:16px;background:none;border:none;font-size:1.7rem;cursor:pointer;color:#aaa;line-height:1}
+.xb .xok{text-align:center;padding:14px 0}.xb .xok .big{font-size:3rem;line-height:1;margin-bottom:6px}
+
+#xb-top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:rgba(40,40,44,.92);color:#fff;border:none;cursor:pointer;font-size:1.15rem;opacity:0;pointer-events:none;transition:.3s;z-index:8000;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#xb-top.show{opacity:1;pointer-events:auto}#xb-top:hover{background:rgba(20,20,24,1)}
+#xb-prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#9a9a9a,#555);z-index:9100;transition:width .1s}
