@@ -137,6 +137,19 @@
   /* back to top */
   #top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;background:var(--terracotta);color:#fff;border:none;cursor:pointer;font-size:1.2rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:55}
   #top.show{opacity:1;pointer-events:auto}#top:hover{background:var(--terracotta-dark)}
+  /* booking modal */
+  .modal-bg{position:fixed;inset:0;background:rgba(20,16,13,.55);backdrop-filter:blur(4px);z-index:95;display:none;align-items:center;justify-content:center;padding:24px}
+  .modal-bg.open{display:flex}
+  .modal{background:var(--cream);border-radius:20px;max-width:440px;width:100%;padding:34px;box-shadow:var(--shadow);position:relative;animation:pop .3s ease}
+  @keyframes pop{from{transform:translateY(16px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+  .modal h3{font-size:1.6rem;margin-bottom:6px}
+  .modal p.sub{color:var(--muted);margin-bottom:12px;font-size:.95rem}
+  .modal label{display:block;font-size:.82rem;font-weight:600;margin:12px 0 5px}
+  .modal input,.modal textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.95rem;background:#fff;color:var(--ink)}
+  .modal textarea{resize:vertical;min-height:70px}
+  .modal .mclose{position:absolute;top:12px;right:16px;background:none;border:none;font-size:1.7rem;cursor:pointer;color:var(--muted);line-height:1}
+  .modal .btn{width:100%;margin-top:18px;text-align:center}
+  .modal .ok{text-align:center;padding:16px 0}.modal .ok .big{font-size:3rem;color:var(--teal)}
 </style>
 </head>
 <body>
@@ -229,7 +242,7 @@
     <div class="section-head reveal"><span class="eyebrow">Good company</span><h2>Made for getting together.</h2>
       <p>Catch-ups, celebrations, work sessions or a slow Sunday with friends — Saltwind is built for lingering. Bring the crew; we'll keep the coffee coming.</p>
       <p style="margin-top:14px;color:var(--muted)">Ask us about group bookings and the courtyard for private get-togethers.</p>
-      <a href="#visit" class="btn" style="margin-top:18px">Plan a get-together</a>
+      <a href="#" data-book class="btn" style="margin-top:18px">Plan a get-together</a>
     </div>
     <div class="img reveal d1"><img src="images/friends.jpg" alt="Friends gathering at the café"></div>
   </div></section>
@@ -263,23 +276,35 @@
       <div class="reveal"><ul class="hours-list">
         <li><b>Monday – Friday</b><span>7:00 AM – 9:00 PM</span></li><li><b>Saturday</b><span>7:00 AM – 11:00 PM</span></li><li><b>Sunday</b><span>7:30 AM – 10:00 PM</span></li><li><b>Kitchen closes</b><span>30 min before</span></li>
       </ul></div>
-      <div class="visit-card reveal d1"><h3>Find the café</h3><p>Ashvem Beach Road, Mandrem, North Goa — two minutes from the sand.</p><a href="#" class="btn">Get directions</a><div class="map"></div></div>
+      <div class="visit-card reveal d1"><h3>Find the café</h3><p>Ashvem Beach Road, Mandrem, North Goa — two minutes from the sand.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Ashvem%20Beach%20Road%20Mandrem%20Goa" target="_blank" rel="noopener" class="btn">Get directions</a><div class="map"></div></div>
     </div>
   </div></section>
 
   <section class="pad wrap"><div class="banner reveal"><div class="bg"><img src="images/interior3.jpg" alt=""></div>
-    <div class="inner"><h2>Planning something special?</h2><p>Birthdays, small gatherings, or a quiet corner for your team — we'd love to host you.</p><a href="#" class="btn">Book a table</a></div>
+    <div class="inner"><h2>Planning something special?</h2><p>Birthdays, small gatherings, or a quiet corner for your team — we'd love to host you.</p><a href="#" data-book class="btn">Book a table</a></div>
   </div></section>
 </main>
 
 <footer><div class="wrap">
   <div class="foot-grid">
     <div><div class="brand">Salt<span style="color:var(--terracotta)">wind</span></div><p style="margin-top:12px;max-width:34ch">A slow-morning coastal café in North Goa. Good coffee, fresh bakes, sea breeze.</p></div>
-    <div><h4>Visit</h4><p>Ashvem Beach Road</p><p>Mandrem, North Goa 403527</p><a href="#">Get directions</a></div>
-    <div><h4>Say hello</h4><a href="#">hello@saltwind.cafe</a><a href="#">+91 00000 00000</a><a href="#">Instagram</a></div>
+    <div><h4>Visit</h4><p>Ashvem Beach Road</p><p>Mandrem, North Goa 403527</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Ashvem%20Beach%20Road%20Mandrem%20Goa" target="_blank" rel="noopener">Get directions</a></div>
+    <div><h4>Say hello</h4><a href="mailto:hello@saltwind.cafe">hello@saltwind.cafe</a><a href="tel:+910000000000">+91 00000 00000</a><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></div>
   </div>
   <div class="foot-bottom"><span>© 2026 Saltwind Café. All rights reserved.</span><span>Sample site for demonstration.</span></div>
 </div></footer>
+
+<div class="modal-bg" id="bookBg"><div class="modal">
+  <button class="mclose" id="bookClose" aria-label="Close">×</button>
+  <div id="bookForm">
+    <h3>Book a table</h3><p class="sub">Tell us when you're coming and we'll confirm by message.</p>
+    <label>Name</label><input id="bk_name" placeholder="Your name">
+    <label>Phone / WhatsApp</label><input id="bk_phone" placeholder="Your number">
+    <label>When &amp; how many?</label><textarea id="bk_msg" placeholder="e.g. Saturday 11am, table for 4"></textarea>
+    <button class="btn" id="bookSend">Request booking</button>
+  </div>
+  <div id="bookOk" style="display:none"><div class="ok"><div class="big">✓</div><h3>Request received!</h3><p class="sub">Thanks — we'll confirm your table shortly.</p></div></div>
+</div></div>
 
 <div class="lightbox" id="lightbox"><button class="x" id="lbClose" aria-label="Close">×</button><img id="lbImg" src="" alt=""></div>
 <button id="top" aria-label="Back to top">↑</button>
@@ -309,6 +334,15 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLb();mm.classList.remove('open');}});
   // back to top
   document.getElementById('top').onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
+  // booking modal
+  var bg=document.getElementById('bookBg');
+  function openBook(){document.getElementById('bookForm').style.display='';document.getElementById('bookOk').style.display='none';bg.classList.add('open');mm.classList.remove('open');}
+  function closeBook(){bg.classList.remove('open');}
+  document.querySelectorAll('[data-book]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openBook();});});
+  document.getElementById('bookClose').onclick=closeBook;
+  bg.onclick=function(e){if(e.target===bg)closeBook();};
+  document.getElementById('bookSend').onclick=function(){document.getElementById('bookForm').style.display='none';document.getElementById('bookOk').style.display='';};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBook();});
 })();
 </script>
 </body>
